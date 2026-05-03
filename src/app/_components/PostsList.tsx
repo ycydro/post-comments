@@ -6,10 +6,9 @@ import Post from "./Post"
 const PostsList = async () => {
   const posts = await prisma.post.findMany({
     include: {
-      comments: {
-        take: 3,
-        orderBy: {
-          createdAt: "desc",
+      _count: {
+        select: {
+          comments: true,
         },
       },
     },

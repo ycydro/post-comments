@@ -25,8 +25,6 @@ export async function createComment(formData: FormData) {
   const comment = formData.get("comment") as string
   const postId = Number(formData.get("postId"))
 
-  console.log(comment, postId)
-
   if (!comment || !postId) {
     throw new Error("Cant have an empty field")
   }

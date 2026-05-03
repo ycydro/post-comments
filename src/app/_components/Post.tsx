@@ -1,14 +1,20 @@
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Prisma } from "@/generated/prisma/client"
+import { Prisma } from "../generated/prisma/client"
 import CommentsList from "./CommentsList"
 import { createComment } from "../actions"
 
-type PostWithComments = Prisma.PostGetPayload<{
-  include: { comments: true }
+type PostWithCommentCount = Prisma.PostGetPayload<{
+  include: {
+    _count: {
+      select: {
+        comments: true
+      }
+    }
+  }
 }>
 interface PostProps {
-  post: PostWithComments
+  post: PostWithCommentCount
 }
 
 const Post = ({ post }: PostProps) => {
@@ -28,7 +34,7 @@ const Post = ({ post }: PostProps) => {
           <input type="hidden" name="postId" value={post.id} />
           <Button type="submit">Add</Button>
         </form>
-        <CommentsList comments={post.comments} />
+        <CommentsList postId={post.id} commentCount={post._count.comments} />
       </div>
     </div>
   )
